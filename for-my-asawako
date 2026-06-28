@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For my asawako 🤍</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+    <!-- Envelope -->
+
+    <div id="envelopePage" class="page active">
+
+        <div class="envelope">
+
+            <div class="letter">
+
+                <h1>For my asawako. 🤍</h1>
+
+                <p>
+                    i made this just for you.
+                    <br><br>
+                    there's something i really want to tell you.
+                </p>
+
+                <button id="openBtn">
+                    open 💌
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Message -->
+
+    <div id="messagePage" class="page">
+
+        <div class="card">
+
+            <h2 id="title"></h2>
+
+            <p id="message"></p>
+
+            <button id="nextBtn">
+                next →
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Ending -->
+
+    <div id="endingPage" class="page">
+
+        <div class="card">
+
+            <h2>
+                thank you... 🤍
+            </h2>
+
+            <p>
+
+                if you're reading this...
+
+                <br><br>
+
+                thank you for listening to my heart.
+
+                <br><br>
+
+                i promise i'll do better.
+
+                <br><br>
+
+                i love you so much,
+
+                <br>
+
+                asawako.
+
+                <br><br>
+
+                always.
+
+                ♡
+
+            </p>
+
+            <button id="loveBtn">
+
+                forgive this makulit husband? ❤️
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Final -->
+
+    <div id="finalPage" class="page">
+
+        <div class="card final">
+
+            <h1>❤️</h1>
+
+            <h2>
+
+                thank you,
+
+                asawako.
+
+            </h2>
+
+            <p>
+
+                i'll spend every day trying
+
+                to deserve your love.
+
+                <br><br>
+
+                thank you for staying.
+
+                <br><br>
+
+                i love you endlessly.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- music -->
+
+<audio id="bgMusic" loop>
+
+    <!-- PALITAN MO LANG ITO NG MUSIC FILE KAPAG MERON KA NA -->
+
+    <source src="music.mp3" type="audio/mpeg">
+
+</audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(180deg,#fffdfb,#f9f1eb);
+    overflow:hidden;
+    height:100vh;
+}
+
+.container{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.page{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    animation:fade .8s ease;
+}
+
+.page.active{
+    display:flex;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Envelope */
+
+.envelope{
+    width:330px;
+    height:220px;
+    background:#d8b9a3;
+    border-radius:10px;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+.envelope::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    clip-path:polygon(0 0,50% 52%,100% 0);
+    background:#c89d82;
+}
+
+.letter{
+    width:90%;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    text-align:center;
+    z-index:2;
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+h1{
+    font-family:'Caveat',cursive;
+    color:#8d5b46;
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+h2{
+    color:#8d5b46;
+    margin-bottom:15px;
+}
+
+p{
+    color:#555;
+    line-height:1.8;
+    font-size:17px;
+}
+
+.card{
+    width:90%;
+    max-width:420px;
+    background:white;
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+button{
+    margin-top:30px;
+    padding:14px 28px;
+    border:none;
+    border-radius:50px;
+    background:#b68568;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.06);
+    background:#a87658;
+}
+
+.final h1{
+    font-size:70px;
+}
+
+/* Floating Hearts */
+
+.hearts{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    bottom:-30px;
+    color:#f3a3b7;
+    animation:rise linear infinite;
+    opacity:.8;
+}
+
+@keyframes rise{
+    from{
+        transform:translateY(0) scale(.8);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-110vh) scale(1.4);
+        opacity:0;
+    }
+}
+
+@media(max-width:500px){
+
+.card{
+    width:92%;
+    padding:28px;
+}
+
+.envelope{
+    width:300px;
+}
+
+h1{
+    font-size:40px;
+}
+
+p{
+    font-size:16px;
+}
+
+}
+const pages = [
+{
+title:"hey, asawako.",
+message:"before anything else... thank you for opening this."
+},
+{
+title:"i'm sorry.",
+message:"i know i've been calling you 'maasim' and 'mabantot' a lot lately."
+},
+{
+title:"i thought...",
+message:"it was just us joking around. i honestly didn't realize those words could stay in your mind."
+},
+{
+title:"and that's on me.",
+message:"i never wanted to become the reason you feel insecure, even for a second."
+},
+{
+title:"because the truth is...",
+message:"i don't actually see you that way. not even a little."
+},
+{
+title:"when i look at you...",
+message:"i see the prettiest girl. i see the person who gives me peace, comfort, and happiness."
+},
+{
+title:"thank you.",
+message:"thank you for loving someone who's sometimes too makulit and says dumb things without thinking."
+},
+{
+title:"i promise.",
+message:"i'll be more careful with my words. i want my words to make you smile, not make you overthink."
+},
+{
+title:"one more thing...",
+message:"i love you so much, asawako. and i'll keep proving that every single day."
+}
+];
+
+const envelopePage = document.getElementById("envelopePage");
+const messagePage = document.getElementById("messagePage");
+const endingPage = document.getElementById("endingPage");
+const finalPage = document.getElementById("finalPage");
+
+const openBtn = document.getElementById("openBtn");
+const nextBtn = document.getElementById("nextBtn");
+const loveBtn = document.getElementById("loveBtn");
+
+const title = document.getElementById("title");
+const message = document.getElementById("message");
+
+const music = document.getElementById("bgMusic");
+
+let current = 0;
+
+openBtn.onclick = () => {
+
+envelopePage.classList.remove("active");
+messagePage.classList.add("active");
+
+music.play().catch(()=>{});
+
+showMessage();
+
+}
+
+function typeWriter(text, element){
+
+element.innerHTML="";
+
+let i=0;
+
+let typing = setInterval(()=>{
+
+element.innerHTML += text.charAt(i);
+
+i++;
+
+if(i>=text.length){
+
+clearInterval(typing);
+
+}
+
+},35);
+
+}
+
+function showMessage(){
+
+title.innerHTML = pages[current].title;
+
+typeWriter(pages[current].message,message);
+
+if(current===pages.length-1){
+
+nextBtn.innerHTML="continue 🤍";
+
+}else{
+
+nextBtn.innerHTML="next →";
+
+}
+
+}
+
+nextBtn.onclick=()=>{
+
+current++;
+
+if(current<pages.length){
+
+showMessage();
+
+}else{
+
+messagePage.classList.remove("active");
+
+endingPage.classList.add("active");
+
+}
+
+}
+
+loveBtn.onclick=()=>{
+
+endingPage.classList.remove("active");
+
+finalPage.classList.add("active");
+
+for(let i=0;i<120;i++){
+
+setTimeout(createHeart,i*40);
+
+}
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML=["🤍","♡","❤️"][Math.floor(Math.random()*3)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(18+Math.random()*25)+"px";
+
+heart.style.animationDuration=(4+Math.random()*5)+"s";
+
+document.querySelector(".hearts").appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},9000);
+
+}
+
+setInterval(createHeart,700);
